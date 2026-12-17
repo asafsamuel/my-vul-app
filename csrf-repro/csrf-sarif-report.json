@@ -1,0 +1,142 @@
+{
+    "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+    "version": "2.1.0",
+    "runs": [
+        {
+            "tool": {
+                "driver": {
+                    "name": "CSRF Repro Static Analysis",
+                    "version": "1.0",
+                    "rules": [
+                        {
+                            "id": "352",
+                            "name": "Cross-Site Request Forgery (CSRF)",
+                            "shortDescription": {
+                                "text": "CWE-352: Cross-Site Request Forgery (CSRF)"
+                            },
+                            "fullDescription": {
+                                "text": "CWE-352: The web application does not sufficiently verify that a state-changing request was intentionally submitted by the user who is authenticated with the session cookie."
+                            },
+                            "help": {
+                                "text": "Enable CSRF protection for session-authenticated endpoints. In Spring Security remove http.csrf().disable() and use the default synchronizer token or CookieCsrfTokenRepository, and send the token with every state-changing request."
+                            },
+                            "helpUri": "https://cwe.mitre.org/data/definitions/352.html",
+                            "properties": {
+                                "category": "STATIC",
+                                "precision": "high",
+                                "tags": [
+                                    "CWE-352",
+                                    "security"
+                                ]
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning"
+                            }
+                        }
+                    ]
+                }
+            },
+            "results": [
+                {
+                    "ruleId": "352",
+                    "level": "warning",
+                    "message": {
+                        "text": "CSRF protection is disabled with http.csrf().disable() on an application that authenticates users with a session cookie (form login). Every state-changing endpoint is exposed to Cross-Site Request Forgery."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "csrf-repro/src/main/java/com/example/csrfrepro/SecurityConfig.java"
+                                },
+                                "region": {
+                                    "startLine": 16,
+                                    "endLine": 16,
+                                    "snippet": {
+                                        "text": "http.csrf().disable();"
+                                    }
+                                }
+                            },
+                            "logicalLocations": [
+                                {
+                                    "name": "securityFilterChain",
+                                    "fullyQualifiedName": "com.example.csrfrepro.SecurityConfig.securityFilterChain",
+                                    "kind": "function"
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "primaryLocationLineHash": "csrf-disable-securityconfig-16"
+                    }
+                },
+                {
+                    "ruleId": "352",
+                    "level": "warning",
+                    "message": {
+                        "text": "Method transfer handles a state-changing POST request authenticated only by the session cookie and does not verify a CSRF token. The request parameters to and amount flow to Map.merge, which changes account balances. This may enable Cross-Site Request Forgery (CSRF)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "csrf-repro/src/main/java/com/example/csrfrepro/AccountController.java"
+                                },
+                                "region": {
+                                    "startLine": 20,
+                                    "endLine": 24,
+                                    "snippet": {
+                                        "text": "public String transfer(@RequestParam String to, @RequestParam long amount, Principal principal) {"
+                                    }
+                                }
+                            },
+                            "logicalLocations": [
+                                {
+                                    "name": "transfer",
+                                    "fullyQualifiedName": "com.example.csrfrepro.AccountController.transfer",
+                                    "kind": "function"
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "primaryLocationLineHash": "csrf-transfer-accountcontroller-20"
+                    }
+                },
+                {
+                    "ruleId": "352",
+                    "level": "warning",
+                    "message": {
+                        "text": "Method updateEmail handles a state-changing POST request authenticated only by the session cookie and does not verify a CSRF token. The request parameter email flows to Map.put, which changes the account email. This may enable Cross-Site Request Forgery (CSRF)."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uri": "csrf-repro/src/main/java/com/example/csrfrepro/AccountController.java"
+                                },
+                                "region": {
+                                    "startLine": 28,
+                                    "endLine": 31,
+                                    "snippet": {
+                                        "text": "public String updateEmail(@RequestParam String email, Principal principal) {"
+                                    }
+                                }
+                            },
+                            "logicalLocations": [
+                                {
+                                    "name": "updateEmail",
+                                    "fullyQualifiedName": "com.example.csrfrepro.AccountController.updateEmail",
+                                    "kind": "function"
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "primaryLocationLineHash": "csrf-updateemail-accountcontroller-28"
+                    }
+                }
+            ]
+        }
+    ]
+}

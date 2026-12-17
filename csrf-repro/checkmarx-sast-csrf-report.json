@@ -1,0 +1,141 @@
+{
+    "findings": [
+        {
+            "type": "sast",
+            "id": "Rm4x8TqW1Zc6Hn3Yk9LbS2vD7Pg=",
+            "similarityId": "-904517263",
+            "status": "NEW",
+            "state": "TO_VERIFY",
+            "severity": "MEDIUM",
+            "confidenceLevel": 0,
+            "created": "2026-12-16T09:00:00Z",
+            "firstFoundAt": "2026-12-16T09:00:00Z",
+            "foundAt": "2026-12-16T09:00:00Z",
+            "firstScanId": "c3a1f5e2-7d4b-4a68-9e0f-2b8d6c1a4e73",
+            "description": "Method transfer at line 20 of /csrf-repro/src/main/java/com/example/csrfrepro/AccountController.java gets a parameter from a user request from to. This parameter value flows through the code and is eventually used to access application state altering functionality. This may enable Cross-Site Request Forgery (CSRF).",
+            "descriptionHTML": "<p>Method transfer at line 20 of /csrf-repro/src/main/java/com/example/csrfrepro/AccountController.java gets a parameter from a user request from to. This parameter value flows through the code and is eventually used to access application state altering functionality. This may enable Cross-Site Request Forgery (CSRF).</p>",
+            "data": {
+                "queryId": 7310452986183520000,
+                "queryName": "CSRF",
+                "group": "Java_Medium_Threat",
+                "resultHash": "Rm4x8TqW1Zc6Hn3Yk9LbS2vD7Pg=",
+                "languageName": "Java",
+                "nodes": [
+                    {
+                        "id": "n1",
+                        "line": 20,
+                        "name": "to",
+                        "column": 56,
+                        "length": 2,
+                        "method": "transfer",
+                        "nodeID": 20114,
+                        "domType": "ParamDecl",
+                        "fileName": "/csrf-repro/src/main/java/com/example/csrfrepro/AccountController.java",
+                        "fullName": "com.example.csrfrepro.AccountController.transfer",
+                        "typeName": "String",
+                        "methodLine": 20,
+                        "definitions": "0"
+                    },
+                    {
+                        "id": "n2",
+                        "line": 23,
+                        "name": "merge",
+                        "column": 18,
+                        "length": 5,
+                        "method": "transfer",
+                        "nodeID": 20139,
+                        "domType": "MethodInvokeExpr",
+                        "fileName": "/csrf-repro/src/main/java/com/example/csrfrepro/AccountController.java",
+                        "fullName": "java.util.Map.merge",
+                        "typeName": "",
+                        "methodLine": 20,
+                        "definitions": "0"
+                    }
+                ]
+            },
+            "comments": {},
+            "vulnerabilityDetails": {
+                "cweId": 352,
+                "cvss": {},
+                "compliances": [
+                    "OWASP ASVS",
+                    "OWASP Top 10 2013",
+                    "OWASP Top 10 2021",
+                    "PCI DSS v3.2.1",
+                    "PCI DSS v4.0",
+                    "SANS top 25",
+                    "NIST SP 800-53"
+                ]
+            }
+        },
+        {
+            "type": "sast",
+            "id": "Vt6b2NsH5Qe9Xj0Cw4MfK8rA3Lz=",
+            "similarityId": "1286093745",
+            "status": "NEW",
+            "state": "TO_VERIFY",
+            "severity": "MEDIUM",
+            "confidenceLevel": 0,
+            "created": "2026-12-16T09:00:00Z",
+            "firstFoundAt": "2026-12-16T09:00:00Z",
+            "foundAt": "2026-12-16T09:00:00Z",
+            "firstScanId": "c3a1f5e2-7d4b-4a68-9e0f-2b8d6c1a4e73",
+            "description": "Method updateEmail at line 28 of /csrf-repro/src/main/java/com/example/csrfrepro/AccountController.java gets a parameter from a user request from email. This parameter value flows through the code and is eventually used to access application state altering functionality. This may enable Cross-Site Request Forgery (CSRF).",
+            "descriptionHTML": "<p>Method updateEmail at line 28 of /csrf-repro/src/main/java/com/example/csrfrepro/AccountController.java gets a parameter from a user request from email. This parameter value flows through the code and is eventually used to access application state altering functionality. This may enable Cross-Site Request Forgery (CSRF).</p>",
+            "data": {
+                "queryId": 7310452986183520000,
+                "queryName": "CSRF",
+                "group": "Java_Medium_Threat",
+                "resultHash": "Vt6b2NsH5Qe9Xj0Cw4MfK8rA3Lz=",
+                "languageName": "Java",
+                "nodes": [
+                    {
+                        "id": "n1",
+                        "line": 28,
+                        "name": "email",
+                        "column": 58,
+                        "length": 5,
+                        "method": "updateEmail",
+                        "nodeID": 20201,
+                        "domType": "ParamDecl",
+                        "fileName": "/csrf-repro/src/main/java/com/example/csrfrepro/AccountController.java",
+                        "fullName": "com.example.csrfrepro.AccountController.updateEmail",
+                        "typeName": "String",
+                        "methodLine": 28,
+                        "definitions": "0"
+                    },
+                    {
+                        "id": "n2",
+                        "line": 29,
+                        "name": "put",
+                        "column": 16,
+                        "length": 3,
+                        "method": "updateEmail",
+                        "nodeID": 20216,
+                        "domType": "MethodInvokeExpr",
+                        "fileName": "/csrf-repro/src/main/java/com/example/csrfrepro/AccountController.java",
+                        "fullName": "java.util.Map.put",
+                        "typeName": "",
+                        "methodLine": 28,
+                        "definitions": "0"
+                    }
+                ]
+            },
+            "comments": {},
+            "vulnerabilityDetails": {
+                "cweId": 352,
+                "cvss": {},
+                "compliances": [
+                    "OWASP ASVS",
+                    "OWASP Top 10 2013",
+                    "OWASP Top 10 2021",
+                    "PCI DSS v3.2.1",
+                    "PCI DSS v4.0",
+                    "SANS top 25",
+                    "NIST SP 800-53"
+                ]
+            }
+        }
+    ],
+    "totalCount": 2
+}

