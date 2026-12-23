@@ -1,4 +1,4 @@
-variable "tenancy_id_2" {
+variable "tenancy_id" {
   description = "value supplied by env var"
   default     = ""
 }
