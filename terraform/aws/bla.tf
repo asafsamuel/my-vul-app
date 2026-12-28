@@ -34,7 +34,7 @@ resource "aws_ebs_volume" "web_host_storage" {
   availability_zone = "${var.region}a"
   #encrypted         = false  # Setting this causes the volume to be recreated on apply 
   size      = 1
-  encrypted = true
+  encrypted = false
   tags = merge({
     Name = "${local.resource_prefix.value}-ebs"
     }, {
