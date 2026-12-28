@@ -321,3 +321,8 @@ resource "aws_s3_bucket" "rapid_public_2" {
   bucket = "rapid-public-bucket-2"
   acl    = "public-read"
 }
+
+resource "aws_s3_bucket" "rapid_public_3" {
+  bucket = "rapid-public-bucket-3"
+  acl    = "public-read"
+}
