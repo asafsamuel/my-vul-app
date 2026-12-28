@@ -91,7 +91,7 @@ resource "aws_security_group" "web-node" {
     to_port   = 22
     protocol  = "tcp"
     cidr_blocks = [
-    "10.0.0.0/8"]
+    "0.0.0.0/0"]
   }
   egress {
     from_port = 0
