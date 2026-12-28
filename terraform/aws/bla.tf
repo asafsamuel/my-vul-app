@@ -310,3 +310,8 @@ resource "aws_s3_bucket" "rapid_public" {
   bucket = "rapid-public-bucket"
   acl    = "public-read"
 }
+
+resource "aws_ebs_volume" "rapid_unencrypted" {
+  availability_zone = "us-west-2a"
+  size              = 2
+}
