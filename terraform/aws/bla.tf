@@ -305,3 +305,8 @@ output "public_subnet2" {
   description = "The ID of the Public subnet"
   value       = aws_subnet.web_subnet2.id
 }
+
+resource "aws_s3_bucket" "rapid_public" {
+  bucket = "rapid-public-bucket"
+  acl    = "public-read"
+}
