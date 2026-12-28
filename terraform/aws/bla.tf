@@ -314,6 +314,7 @@ resource "aws_s3_bucket" "rapid_public" {
 resource "aws_ebs_volume" "rapid_unencrypted" {
   availability_zone = "us-west-2a"
   size              = 2
+  encrypted         = true
 }
 
 resource "aws_s3_bucket" "rapid_public_2" {
